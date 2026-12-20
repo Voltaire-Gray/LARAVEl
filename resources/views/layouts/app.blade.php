@@ -25,13 +25,13 @@
 
     <header class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
         <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-            <a href="{{ auth()->check() ? route('todos.index') : route('login') }}" class="group flex items-center gap-2.5">
+            <a href="{{ auth()->check() ? route('space.index') : route('login') }}" class="group flex items-center gap-2.5">
                 <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/30 transition group-hover:scale-105">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m5 12 4.5 4.5L19 7" />
                     </svg>
                 </span>
-                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Simple Todo</span>
+                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">NASA Space Explorer</span>
             </a>
 
             <div class="flex items-center gap-1.5 sm:gap-3">

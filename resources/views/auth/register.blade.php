@@ -6,7 +6,7 @@
     <div class="mx-auto flex min-h-[calc(100vh-14rem)] w-full max-w-md flex-col justify-center">
         <div class="animate-fade-up text-center">
             <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Create your account</h1>
-            <p class="mt-2 text-slate-500 dark:text-slate-400">Sign up to save and manage your own todo list.</p>
+            <p class="mt-2 text-slate-500 dark:text-slate-400">Sign up to save and manage your NASA bookmarks.</p>
         </div>
 
         <section class="card animate-fade-up mt-6">
