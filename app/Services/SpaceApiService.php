@@ -20,7 +20,7 @@ class SpaceApiService
 
         return Cache::remember($cacheKey, now()->addHours(6), function () use ($section, $config, $page) {
             try {
-                $response = Http::timeout(8)->get('https://images-api.nasa.gov/search', [
+                $response = Http::timeout(8)->withoutVerifying()->get('https://images-api.nasa.gov/search', [
                     'q' => $config['query'],
                     'media_type' => 'image',
                     'page' => $page,

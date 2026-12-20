@@ -18,6 +18,7 @@ export default function Index({
         return initial;
     });
     const [busyId, setBusyId] = useState(null);
+    const [previewItem, setPreviewItem] = useState(null);
 
     const bookmarkedSet = new Set(bookmarkedIds);
 
@@ -81,12 +82,6 @@ export default function Index({
                     </div>
                     <div className="flex items-center gap-3">
                         <Link
-                            href="/todos"
-                            className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-sm"
-                        >
-                            Todos
-                        </Link>
-                        <Link
                             href="/logout"
                             method="post"
                             as="button"
@@ -149,21 +144,31 @@ export default function Index({
                                     key={item.nasa_id}
                                     className="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden flex flex-col"
                                 >
-                                    {item.image_url ? (
-                                        <img
-                                            src={item.image_url}
-                                            alt={item.title}
-                                            className="h-48 w-full object-cover bg-slate-950"
-                                            loading="lazy"
-                                        />
-                                    ) : (
-                                        <div className="h-48 w-full flex items-center justify-center bg-slate-950 text-slate-500 text-xs">
-                                            Offline fallback item
-                                        </div>
-                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() => setPreviewItem(item)}
+                                        className="text-left block w-full cursor-pointer group"
+                                    >
+                                        {item.image_url ? (
+                                            <img
+                                                src={item.image_url}
+                                                alt={item.title}
+                                                className="h-48 w-full object-cover bg-slate-950 group-hover:opacity-90"
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <div className="h-48 w-full flex items-center justify-center bg-slate-950 text-slate-500 text-xs">
+                                                Offline fallback item
+                                            </div>
+                                        )}
+                                    </button>
                                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                                        <div>
-                                            <h3 className="font-semibold text-sm line-clamp-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setPreviewItem(item)}
+                                            className="text-left cursor-pointer"
+                                        >
+                                            <h3 className="font-semibold text-sm line-clamp-2 hover:text-indigo-300">
                                                 {item.title}
                                             </h3>
                                             {item.description && (
@@ -171,10 +176,15 @@ export default function Index({
                                                     {item.description}
                                                 </p>
                                             )}
-                                        </div>
+                                        </button>
 
                                         <div className="space-y-2">
+                                            <label htmlFor={`note-${item.nasa_id}`} className="sr-only">
+                                                Optional note
+                                            </label>
                                             <input
+                                                id={`note-${item.nasa_id}`}
+                                                name="note"
                                                 type="text"
                                                 placeholder="Optional note..."
                                                 value={notes[item.nasa_id] ?? ''}
@@ -224,7 +234,12 @@ export default function Index({
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2">
+                                        <label htmlFor={`edit-note-${b.id}`} className="sr-only">
+                                            Edit note
+                                        </label>
                                         <input
+                                            id={`edit-note-${b.id}`}
+                                            name="edit_note"
                                             type="text"
                                             value={editNotes[b.id] ?? ''}
                                             onChange={(e) =>
@@ -259,6 +274,53 @@ export default function Index({
                     )}
                 </section>
             </div>
+
+            {previewItem && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+                    onClick={() => setPreviewItem(null)}
+                >
+                    <div
+                        className="bg-slate-900 border border-slate-700 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 className="text-lg font-semibold">{previewItem.title}</h3>
+                                <p className="text-xs text-slate-400">
+                                    {previewItem.section || activeSection} • {previewItem.nasa_id}
+                                    {previewItem.date_created ? ` • ${previewItem.date_created}` : ''}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setPreviewItem(null)}
+                                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sm"
+                            >
+                                Close
+                            </button>
+                        </div>
+
+                        {previewItem.image_url ? (
+                            <img
+                                src={previewItem.image_url}
+                                alt={previewItem.title}
+                                className="w-full max-h-[60vh] object-contain rounded bg-slate-950"
+                            />
+                        ) : (
+                            <div className="h-48 flex items-center justify-center bg-slate-950 text-slate-500 text-sm rounded">
+                                Offline fallback item
+                            </div>
+                        )}
+
+                        {previewItem.description && (
+                            <p className="text-sm text-slate-300 leading-relaxed">
+                                {previewItem.description}
+                            </p>
+                        )}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
