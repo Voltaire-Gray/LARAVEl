@@ -86,7 +86,7 @@ export default function Index({
                             method="post"
                             as="button"
                             className="px-3 py-1.5 rounded bg-rose-700 hover:bg-rose-600 text-sm"
-                        >
+                         onFinish={() => { window.location.href = '/login'; }} >
                             Logout
                         </Link>
                     </div>

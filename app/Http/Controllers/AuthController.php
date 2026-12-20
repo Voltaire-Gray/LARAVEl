@@ -28,7 +28,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('todos.index');
+        return redirect('/space');
     }
 
     public function showLogin(): View
@@ -52,7 +52,7 @@ class AuthController extends Controller
         // Regenerating the session after login helps prevent session fixation.
         $request->session()->regenerate();
 
-        return redirect()->intended(route('todos.index'));
+        return redirect()->intended('/space');
     }
 
     public function logout(Request $request): RedirectResponse
